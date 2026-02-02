@@ -2,6 +2,9 @@
 
 一款优雅的 Markdown 编辑器，专为 Mac 设计，提供流畅的所见即所得编辑体验。
 
+## 下载安装
+https://github.com/bob-zou/MWriter/releases
+
 ## 特性
 
 ### 编辑体验
