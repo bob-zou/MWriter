@@ -1,0 +1,879 @@
+/* Milkdown WYSIWYG Editor Styles */
+.wysiwyg-editor {
+  padding: 1rem;
+}
+
+.wysiwyg-editor .milkdown {
+  min-height: 100%;
+  outline: none;
+}
+
+.wysiwyg-editor .editor {
+  min-height: 100%;
+  outline: none;
+  color: var(--editor-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.wysiwyg-editor .editor:focus {
+  outline: none;
+}
+
+/* ProseMirror styles */
+.wysiwyg-editor .ProseMirror {
+  outline: none;
+  padding: 1rem;
+  min-height: calc(100vh - 120px);
+}
+
+.wysiwyg-editor .ProseMirror:focus {
+  outline: none;
+}
+
+/* Headings */
+.wysiwyg-editor h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 1.5rem 0 1rem;
+  color: var(--editor-text);
+  border-bottom: 1px solid var(--editor-border);
+  padding-bottom: 0.3em;
+}
+
+.wysiwyg-editor h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 1.25rem 0 0.75rem;
+  color: var(--editor-text);
+  border-bottom: 1px solid var(--editor-border);
+  padding-bottom: 0.3em;
+}
+
+.wysiwyg-editor h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+  color: var(--editor-text);
+}
+
+.wysiwyg-editor h4,
+.wysiwyg-editor h5,
+.wysiwyg-editor h6 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+  color: var(--editor-text);
+}
+
+/* Paragraphs */
+.wysiwyg-editor p {
+  margin: 0.75rem 0;
+  color: var(--editor-text);
+}
+
+/* Links */
+.wysiwyg-editor a {
+  color: var(--editor-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wysiwyg-editor a:hover {
+  text-decoration: underline;
+}
+
+/* Bold and Italic */
+.wysiwyg-editor strong {
+  font-weight: 700;
+}
+
+.wysiwyg-editor em {
+  font-style: italic;
+}
+
+/* Code */
+.wysiwyg-editor code {
+  font-family: 'SF Mono', 'Fira Code', 'Monaco', 'Menlo', monospace;
+  font-size: 0.9em;
+  background-color: var(--editor-highlight);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  color: var(--editor-text);
+}
+
+.wysiwyg-editor pre {
+  background-color: var(--editor-highlight);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.wysiwyg-editor pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.875em;
+}
+
+/* Blockquotes */
+.wysiwyg-editor blockquote {
+  border-left: 4px solid var(--editor-accent);
+  margin: 1rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  color: var(--editor-text);
+  opacity: 0.9;
+}
+
+/* Nested blockquotes - remove bottom margin/padding to keep bottom aligned */
+.wysiwyg-editor blockquote blockquote {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Remove bottom margin/padding from all content inside blockquotes */
+.wysiwyg-editor blockquote > *:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* When blockquote ends with nested blockquote, remove parent's padding-bottom */
+.wysiwyg-editor blockquote:has(> blockquote:last-child) {
+  padding-bottom: 0;
+}
+
+/* Lists */
+.wysiwyg-editor ul,
+.wysiwyg-editor ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+
+.wysiwyg-editor li {
+  margin: 0.25rem 0;
+  color: var(--editor-text);
+}
+
+.wysiwyg-editor ul {
+  list-style-type: disc;
+}
+
+.wysiwyg-editor ol {
+  list-style-type: decimal;
+}
+
+/* Task lists (GFM) */
+.wysiwyg-editor ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.wysiwyg-editor ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.wysiwyg-editor ul[data-type='taskList'] input[type='checkbox'] {
+  margin-top: 0.3em;
+  accent-color: var(--editor-accent);
+}
+
+/* Horizontal rule */
+.wysiwyg-editor hr {
+  border: none;
+  border-top: 1px solid var(--editor-border);
+  margin: 1.5rem 0;
+}
+
+/* Tables (GFM) */
+.wysiwyg-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.wysiwyg-editor th,
+.wysiwyg-editor td {
+  border: 1px solid var(--editor-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.wysiwyg-editor th {
+  background-color: var(--editor-highlight);
+  font-weight: 600;
+}
+
+/* Images */
+.wysiwyg-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+
+/* Selection */
+.wysiwyg-editor ::selection {
+  background-color: var(--editor-accent);
+  color: white;
+}
+
+/* Placeholder */
+.wysiwyg-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--editor-text);
+  opacity: 0.4;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Floating Toolbar */
+.floating-toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--editor-sidebar);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.floating-toolbar .toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--editor-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-size: 14px;
+}
+
+.floating-toolbar .toolbar-btn:hover {
+  background-color: var(--editor-highlight);
+}
+
+.floating-toolbar .toolbar-btn:active {
+  background-color: var(--editor-accent);
+  color: white;
+}
+
+/* Divider in toolbar */
+.floating-toolbar .toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 6px 4px;
+  background-color: var(--editor-border);
+}
+
+/* Toolbar button wrapper for popups */
+.floating-toolbar .toolbar-btn-wrapper {
+  position: relative;
+}
+
+/* Text color button */
+.floating-toolbar .text-color-btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+}
+
+.floating-toolbar .text-color-icon {
+  font-weight: bold;
+}
+
+.floating-toolbar .color-indicator {
+  width: 16px;
+  height: 3px;
+  border-radius: 1px;
+}
+
+/* Background color button */
+.floating-toolbar .bg-color-btn .highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 12px;
+  border: 1px solid var(--editor-border);
+}
+
+/* Font size button */
+.floating-toolbar .font-size-btn {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.floating-toolbar .font-size-btn .size-arrow {
+  font-size: 10px;
+  margin-left: 1px;
+}
+
+/* Color Picker Popup */
+.color-picker-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  background: var(--editor-sidebar);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 101;
+}
+
+.color-picker-popup .color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 24px);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.color-picker-popup .color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--editor-border);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.color-picker-popup .color-swatch:hover {
+  transform: scale(1.15);
+  z-index: 1;
+}
+
+.color-picker-popup .color-swatch.active {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+
+.color-picker-popup .clear-color-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: 1px solid var(--editor-border);
+  border-radius: 4px;
+  color: var(--editor-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.color-picker-popup .clear-color-btn:hover {
+  background-color: var(--editor-highlight);
+}
+
+/* Font Size Picker Popup */
+.font-size-picker-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  background: var(--editor-sidebar);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 101;
+  min-width: 120px;
+}
+
+.font-size-picker-popup .font-size-option {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--editor-text);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.font-size-picker-popup .font-size-option:hover {
+  background-color: var(--editor-highlight);
+}
+
+.font-size-picker-popup .font-size-option.active {
+  background-color: var(--editor-accent);
+  color: white;
+}
+
+.font-size-picker-popup .reset-size-btn {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--editor-border);
+  border-radius: 4px;
+  color: var(--editor-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.font-size-picker-popup .reset-size-btn:hover {
+  background-color: var(--editor-highlight);
+}
+
+/* ============================================
+   Milkdown Code Block Component (Typora Style)
+   ============================================ */
+
+/* Code block container */
+.wysiwyg-editor .milkdown-code-block {
+  position: relative;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Raise z-index when code block has open dropdown */
+.wysiwyg-editor .milkdown-code-block:focus-within {
+  z-index: 100;
+}
+
+/* Tools container - positioned above code block, shown only when editing */
+.wysiwyg-editor .milkdown-code-block .tools {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--editor-highlight);
+  border: 1px solid var(--editor-border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* Match tools background with dark code theme */
+.wysiwyg-editor.code-theme-dark .milkdown-code-block .tools {
+  background: #24292e;
+}
+
+/* Show tools and add border to code block when editing or selected */
+.wysiwyg-editor .milkdown-code-block:focus-within .tools,
+.wysiwyg-editor .milkdown-code-block.ProseMirror-selectednode .tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wysiwyg-editor .milkdown-code-block:focus-within .cm-editor {
+  border: 1px solid var(--editor-border);
+  border-top-right-radius: 0;
+}
+
+/* Override all outline styles for code block selection */
+.wysiwyg-editor .milkdown-code-block.ProseMirror-selectednode,
+.wysiwyg-editor .milkdown-code-block.selected,
+.wysiwyg-editor .milkdown-code-block:focus,
+.wysiwyg-editor .milkdown-code-block:focus-visible,
+.wysiwyg-editor .milkdown-code-block *:focus,
+.wysiwyg-editor .milkdown-code-block *:focus-visible,
+.wysiwyg-editor .milkdown-code-block .cm-editor.cm-focused {
+  outline: none !important;
+}
+
+.wysiwyg-editor .milkdown-code-block.ProseMirror-selectednode .cm-editor,
+.wysiwyg-editor .milkdown-code-block.selected .cm-editor {
+  border: 1px solid var(--editor-border);
+  border-top-right-radius: 0;
+}
+
+/* Show tools when selected */
+.wysiwyg-editor .milkdown-code-block.selected .tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wysiwyg-editor .milkdown-code-block .tools-button-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Language button */
+.wysiwyg-editor .milkdown-code-block .language-button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--editor-text);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wysiwyg-editor .milkdown-code-block .language-button:hover {
+  background-color: var(--editor-highlight);
+}
+
+.wysiwyg-editor .milkdown-code-block .language-button .expand-icon {
+  font-size: 8px;
+  opacity: 0.6;
+}
+
+/* Language picker dropdown */
+.wysiwyg-editor .milkdown-code-block .language-picker {
+  position: fixed;
+  z-index: 9999;
+  transform: translateX(-50%);
+}
+
+.wysiwyg-editor .milkdown-code-block .language-picker .list-wrapper {
+  min-width: 160px;
+  max-width: 200px;
+  max-height: 240px;
+  background-color: var(--editor-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Search box in language picker */
+.wysiwyg-editor .milkdown-code-block .search-box {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--editor-border);
+  background-color: var(--editor-bg);
+}
+
+.wysiwyg-editor .milkdown-code-block .search-icon {
+  font-size: 11px;
+  opacity: 0.4;
+  margin-right: 6px;
+}
+
+.wysiwyg-editor .milkdown-code-block .search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--editor-text);
+  outline: none;
+}
+
+.wysiwyg-editor .milkdown-code-block .search-input::placeholder {
+  color: var(--editor-text);
+  opacity: 0.4;
+}
+
+.wysiwyg-editor .milkdown-code-block .clear-icon {
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0.4;
+  margin-left: 6px;
+}
+
+.wysiwyg-editor .milkdown-code-block .clear-icon:hover {
+  opacity: 0.8;
+}
+
+.wysiwyg-editor .milkdown-code-block .clear-icon.hidden {
+  display: none;
+}
+
+/* Language list */
+.wysiwyg-editor .milkdown-code-block .language-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.wysiwyg-editor .milkdown-code-block .language-list-item {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--editor-text);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.wysiwyg-editor .milkdown-code-block .language-list-item:hover {
+  background-color: var(--editor-highlight);
+}
+
+.wysiwyg-editor .milkdown-code-block .language-list-item[aria-selected='true'] {
+  background-color: var(--editor-accent);
+  color: white;
+}
+
+.wysiwyg-editor .milkdown-code-block .language-list-item.no-result {
+  color: var(--editor-text);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wysiwyg-editor .milkdown-code-block .language-list-item.no-result:hover {
+  background-color: transparent;
+}
+
+/* Copy button */
+.wysiwyg-editor .milkdown-code-block .copy-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--editor-text);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wysiwyg-editor .milkdown-code-block .copy-button:hover {
+  background-color: var(--editor-highlight);
+}
+
+/* Copy success feedback */
+.wysiwyg-editor .milkdown-code-block .copy-button {
+  position: relative;
+}
+
+.wysiwyg-editor .milkdown-code-block .copy-button.copied {
+  color: #22c55e;
+}
+
+.wysiwyg-editor .milkdown-code-block .copy-button.copied svg {
+  visibility: hidden;
+}
+
+.wysiwyg-editor .milkdown-code-block .copy-button.copied::before {
+  content: '✓';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Preview toggle button */
+.wysiwyg-editor .milkdown-code-block .preview-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--editor-text);
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
+}
+
+.wysiwyg-editor .milkdown-code-block .preview-toggle-button:hover {
+  opacity: 0.8;
+}
+
+/* CodeMirror host */
+.wysiwyg-editor .milkdown-code-block .codemirror-host {
+  padding: 0;
+}
+
+.wysiwyg-editor .milkdown-code-block .codemirror-host.hidden {
+  display: none;
+}
+
+/* CodeMirror editor - Typora style */
+.wysiwyg-editor .milkdown-code-block .cm-editor {
+  font-family: 'SF Mono', 'Fira Code', 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 4px;
+  /* Default transparent border to prevent layout shift when selected */
+  border: 1px solid transparent;
+}
+
+/* Light theme fallback background */
+.wysiwyg-editor.code-theme-light .milkdown-code-block .cm-editor {
+  background-color: var(--editor-highlight);
+}
+
+/* 使用 Grid 布局分离 gutters 和 content 的滚动 */
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-scroller {
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  padding: 8px 0 8px 12px;
+  overflow: hidden !important;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-content {
+  padding: 0 12px 0 0;
+  caret-color: var(--editor-text);
+  overflow-x: auto;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-line {
+  padding: 0 2px;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-gutters {
+  border-right: none;
+  color: #24292e;
+  opacity: 0.4;
+  padding-right: 8px;
+  grid-column: 1;
+  grid-row: 1;
+  position: static !important;
+  overflow: hidden;
+  background-color: transparent !important;
+}
+
+/* Dark code theme - light line numbers */
+.wysiwyg-editor.code-theme-dark .milkdown-code-block .cm-editor .cm-gutters {
+  color: #e1e4e8;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-activeLineGutter {
+  background-color: transparent;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-activeLine {
+  background-color: transparent;
+}
+
+/* Selection - more subtle */
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-selectionBackground {
+  background-color: rgba(0, 122, 255, 0.2) !important;
+}
+
+.wysiwyg-editor .milkdown-code-block .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: rgba(0, 122, 255, 0.25) !important;
+}
+
+/* Cursor */
+.wysiwyg-editor .milkdown-code-block .cm-editor .cm-cursor {
+  border-left-color: var(--editor-text);
+}
+
+/* Preview panel */
+.wysiwyg-editor .milkdown-code-block .preview-panel {
+  padding: 8px 12px;
+  border-top: 1px solid var(--editor-border);
+}
+
+.wysiwyg-editor .milkdown-code-block .preview-panel.hidden {
+  display: none;
+}
+
+.wysiwyg-editor .milkdown-code-block .preview-label {
+  font-size: 11px;
+  color: var(--editor-text);
+  opacity: 0.5;
+  margin-bottom: 6px;
+}
+
+.wysiwyg-editor .milkdown-code-block .preview-content {
+  color: var(--editor-text);
+}
+
+/* ============================================
+   Table Toolbar
+   ============================================ */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  background: var(--editor-sidebar);
+  border: 1px solid var(--editor-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.table-toolbar .table-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--editor-text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.table-toolbar .table-btn:hover {
+  background: var(--editor-highlight);
+}
+
+.table-toolbar .table-btn:active {
+  background: var(--editor-border);
+}
+
+.table-toolbar .table-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.table-toolbar .table-btn-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.table-toolbar .table-btn-disabled:hover {
+  background: transparent;
+}
+
+.table-toolbar .table-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--editor-border);
+}
+
+/* Table cell selection styles */
+.wysiwyg-editor table td.selectedCell,
+.wysiwyg-editor table th.selectedCell {
+  background-color: rgba(var(--editor-accent-rgb, 59, 130, 246), 0.15);
+}
+
+.wysiwyg-editor table td:focus,
+.wysiwyg-editor table th:focus {
+  outline: none;
+}

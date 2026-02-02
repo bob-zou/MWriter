@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme */
+  --editor-bg: #ffffff;
+  --editor-text: #1f2937;
+  --editor-border: #e5e7eb;
+  --editor-sidebar: #f9fafb;
+  --editor-highlight: #f3f4f6;
+  --editor-accent: #3b82f6;
+  --editor-accent-hover: #2563eb;
+}
+
+.dark {
+  /* Dark theme */
+  --editor-bg: #1a1b26;
+  --editor-text: #a9b1d6;
+  --editor-border: #2f3549;
+  --editor-sidebar: #16161e;
+  --editor-highlight: #24283b;
+  --editor-accent: #7aa2f7;
+  --editor-accent-hover: #89b4fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--editor-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--editor-accent);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--editor-accent);
+  color: white;
+}
+
+/* Focus outline */
+:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+
+/* Custom Tooltip */
+.custom-tooltip {
+  padding: 6px 10px;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Link Dialog */
+.link-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.link-dialog {
+  background-color: var(--editor-sidebar);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.link-dialog-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--editor-text);
+  margin-bottom: 12px;
+}
+
+.link-dialog-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--editor-border);
+  border-radius: 6px;
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.link-dialog-input:focus {
+  border-color: var(--editor-accent);
+}
+
+.link-dialog-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.link-dialog-buttons-right {
+  display: flex;
+  gap: 8px;
+}
+
+.link-dialog-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.link-dialog-btn.cancel {
+  background-color: transparent;
+  border: 1px solid var(--editor-border);
+  color: var(--editor-text);
+}
+
+.link-dialog-btn.cancel:hover {
+  background-color: var(--editor-highlight);
+}
+
+.link-dialog-btn.confirm {
+  background-color: var(--editor-accent);
+  border: 1px solid var(--editor-accent);
+  color: white;
+}
+
+.link-dialog-btn.confirm:hover {
+  opacity: 0.9;
+}
+
+.link-dialog-btn.remove {
+  background-color: transparent;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+
+.link-dialog-btn.remove:hover {
+  background-color: #fef2f2;
+}
+
+/* Shake animation for error feedback */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
